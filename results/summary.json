@@ -1,0 +1,48 @@
+{
+  "count": 948,
+  "config": {
+    "dataset": "asqa",
+    "source": "google-research/language/language/asqa + gs://gresearch/ASQA/data/ASQA.json",
+    "split": "dev",
+    "rag": "self_rag",
+    "retrieval_scope": "fullwiki",
+    "top_k": 5,
+    "self_rag_source": "akariasai/self-rag adapted two-step local flow",
+    "mode": "always_retrieve",
+    "model_name": "gemma2:2b",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "index_manifest": {
+      "chunk_count": 2325373,
+      "embedding_model": "all-MiniLM-L6-v2",
+      "index_type": "normalized_numpy_dot_product"
+    },
+    "metrics": [
+      "R-L",
+      "Faith.",
+      "Rel.",
+      "G-Sem",
+      "EM/DR",
+      "Tok"
+    ],
+    "em_dr_note": "EM/DR is reported as STR-EM/DR. DR uses official sqrt(rougeLsum * QA-F1) form with QA-F1 approximated from short-answer presence/F1 because the heavyweight RoBERTa QA stage was not run."
+  },
+  "metrics": {
+    "R-L": 33.2592688754575,
+    "Faith.": 70.49050632911393,
+    "Rel.": 58.63924050632912,
+    "G-Sem": 50.036919831223635,
+    "STR-EM": 22.974683544303794,
+    "QA-F1-proxy": 23.81268029908443,
+    "DR": 28.14235840708022,
+    "EM/DR": "22.97/28.14",
+    "Tok": 80.46308016877637
+  },
+  "self_rag": {
+    "retrieval": 948,
+    "no_retrieval": 0,
+    "fully_supported": 655,
+    "partially_supported": 28,
+    "no_support": 265,
+    "avg_utility": 4.20042194092827
+  }
+}
